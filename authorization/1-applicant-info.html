@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>معلومات مقدم الطلب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#00426E; --navy-dark:#00263F; --teal:#00C08B; --teal-light:#EAF6F1;
+  --gray-bg:#F4F6F8; --gray-line:#DCE3E8; --gray-text:#5B6B76; --white:#FFFFFF;
+  --amber:#B8860B; --amber-light:#FBF3E1; --red:#C0392B; --red-light:#FBEAE8;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--gray-bg); direction:rtl;
+  font-family:'Tajawal','Segoe UI',Tahoma,sans-serif; color:var(--navy-dark);
+}
+a{ text-decoration:none; }
+.gov-trustbar{ background:#EAF7F0; color:#0B3B2E; font-size:11px; border-bottom:1px solid #D3ECE1; }
+.gov-trustbar-inner{ max-width:1240px; margin:0 auto; padding:7px 48px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.trust-item{ display:flex; align-items:center; gap:6px; font-weight:600; }
+.trust-item .trust-badge{ width:16px; height:16px; border-radius:4px; background:var(--teal); color:var(--white); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.trust-item svg{ flex-shrink:0; }
+.trust-verify{ color:#0B3B2E; font-weight:700; cursor:pointer; text-decoration:underline; white-space:nowrap; }
+
+.topbar{
+  background:var(--white); border-bottom:1px solid var(--gray-line);
+  padding:14px 48px; display:flex; align-items:center; justify-content:space-between; gap:22px;
+}
+.brand{display:flex; align-items:center; gap:14px;}
+.brand .mark{
+  width:44px; height:44px; border-radius:12px; background:var(--navy);
+  display:flex; align-items:center; justify-content:center; color:var(--white); flex-shrink:0;
+}
+.brand .titles{display:flex; flex-direction:column; gap:2px;}
+.brand .titles .t1{font-size:15px; font-weight:800; color:var(--navy-dark); white-space:nowrap;}
+.brand .titles .t2{font-size:11px; color:var(--gray-text);}
+
+.main-nav{ display:flex; align-items:center; gap:24px; flex:1; justify-content:center; flex-wrap:wrap; }
+.main-nav a{ font-size:13px; font-weight:700; color:var(--navy-dark); }
+.main-nav a:hover{ color:var(--teal); }
+
+.topbar-icons{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.icon-btn{ width:34px; height:34px; border-radius:50%; background:var(--gray-bg); color:var(--navy); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; cursor:pointer; flex-shrink:0; }
+
+.breadcrumb-bar{ background:#EAF7F0; border-bottom:1px solid #D3ECE1; }
+.breadcrumb-bar-inner{ max-width:1240px; margin:0 auto; padding:11px 48px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.breadcrumb{ display:flex; align-items:center; gap:8px; font-size:12.5px; flex-wrap:wrap; }
+.breadcrumb a{ color:#0B3B2E; font-weight:600; }
+.breadcrumb a:hover{ text-decoration:underline; }
+.breadcrumb .sep{ color:#7FA895; font-size:11px; }
+.breadcrumb .current{ color:var(--navy-dark); font-weight:800; }
+.back-btn{ display:flex; align-items:center; gap:6px; background:var(--white); border:1.5px solid var(--navy); color:var(--navy); font-size:12.5px; font-weight:700; padding:7px 16px; border-radius:20px; cursor:pointer; font-family:inherit; flex-shrink:0; }
+.back-btn:hover{ background:var(--navy); color:var(--white); }
+
+.stepper{ background:var(--white); padding:0 48px 22px 48px; }
+.stepper .row{ display:flex; align-items:center; justify-content:center; max-width:760px; margin:0 auto; }
+.step{ display:flex; flex-direction:column; align-items:center; gap:8px; flex:1; position:relative; }
+.step .dot{
+  width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:13px; font-weight:800; border:2px solid var(--gray-line); color:var(--gray-text); background:var(--white);
+  z-index:1;
+}
+.step.done .dot{ background:var(--navy); border-color:var(--navy); color:var(--white); }
+.step.active .dot{ background:var(--teal); border-color:var(--teal); color:var(--navy-dark); }
+.step .label{ font-size:12px; color:var(--gray-text); font-weight:600; text-align:center; }
+.step.active .label{ color:var(--navy); }
+.step .line{ position:absolute; top:17px; left:50%; width:100%; height:2px; background:var(--gray-line); z-index:0; }
+.step.done .line{ background:var(--navy); }
+.step:first-child .line{ display:none; }
+
+.page-title-bar{ padding:28px 48px 4px; max-width:920px; margin:0 auto; }
+.page-title-bar h1{ font-size:24px; margin:0 0 4px; color:var(--navy-dark); }
+.page-title-bar p{ margin:0; color:var(--gray-text); font-size:13.5px; }
+
+.container{ max-width:920px; margin:0 auto; padding:16px 48px 60px; display:flex; flex-direction:column; gap:20px; }
+.card{ background:var(--white); border-radius:16px; padding:28px 32px; box-shadow:0 1px 3px rgba(16,40,60,0.06), 0 1px 2px rgba(16,40,60,0.04); }
+.card h2{ font-size:15px; margin:0 0 20px; color:var(--navy); }
+.card h3{ font-size:13.5px; margin:0 0 12px; color:var(--navy-dark); }
+
+.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:22px 28px; }
+.field{ display:flex; flex-direction:column; gap:8px; }
+.field label{ font-size:13px; font-weight:600; color:var(--navy-dark); }
+.field label .req{ color:var(--red); margin-inline-end:2px; }
+.req{ color:var(--red); }
+.field .hint{ font-size:12px; color:var(--gray-text); }
+.input-wrap{ position:relative; }
+.input-wrap .ic{ position:absolute; inset-inline-start:12px; top:50%; transform:translateY(-50%); color:var(--navy); background:var(--teal-light); width:26px; height:26px; border-radius:7px; display:flex; align-items:center; justify-content:center; }
+.input-wrap input, .input-wrap select, .input-wrap textarea{
+  width:100%; border:1.5px solid var(--gray-line); border-radius:10px; background:var(--white);
+  padding:12px 14px; padding-inline-start:46px; font-size:13.5px; color:var(--navy-dark); font-family:inherit;
+}
+.input-wrap textarea{ min-height:90px; resize:none; padding-inline-start:14px; padding-top:14px;}
+.input-wrap.no-icon input, .input-wrap.no-icon select{ padding-inline-start:14px; }
+input::placeholder, textarea::placeholder{ color:#A7B3BA; }
+
+.radio-row{ display:flex; gap:28px; flex-wrap:wrap; }
+.radio-opt{ display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--gray-text); cursor:pointer; }
+.radio-opt .rc{ width:19px; height:19px; border-radius:50%; border:2px solid var(--navy); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.radio-opt.sel .rc::after{ content:""; width:9px; height:9px; border-radius:50%; background:var(--navy); }
+.radio-opt.sel{ color:var(--navy-dark); font-weight:700; }
+
+.pill-row{ display:flex; gap:10px; flex-wrap:wrap; }
+.pill{ padding:10px 20px; border-radius:22px; border:1.5px solid var(--gray-line); font-size:13px; color:var(--gray-text); background:var(--white); font-weight:600; }
+.pill.sel{ background:var(--navy); border-color:var(--navy); color:var(--white); }
+
+/* square checkboxes for multi-select groups */
+.check-row{ display:flex; gap:22px; flex-wrap:wrap; }
+.check-opt{ display:flex; align-items:center; gap:9px; font-size:13.5px; color:var(--gray-text); cursor:pointer; }
+.check-opt .cc{ width:19px; height:19px; border-radius:5px; border:2px solid var(--navy); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--white); }
+.check-opt.sel .cc{ background:var(--navy); }
+.check-opt.sel .cc svg{ display:block; }
+.check-opt .cc svg{ display:none; }
+.check-opt.sel{ color:var(--navy-dark); font-weight:700; }
+
+.yesno{ display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.yesno .q{ font-size:13.5px; font-weight:600; color:var(--navy-dark); flex:1; }
+.yesno .toggle{ display:flex; gap:8px; flex-shrink:0; }
+.yesno .toggle .pill{ padding:9px 18px; min-width:64px; text-align:center; }
+
+.conditional{
+  margin-top:14px; border:1.5px dashed var(--teal); background:var(--teal-light); border-radius:10px;
+  padding:12px 16px; display:flex; align-items:center; gap:10px; color:#0B7A5B; font-size:12.5px; font-style:italic;
+}
+.conditional .ic{ color:var(--teal); flex-shrink:0; }
+.conditional svg{ display:block; }
+.conditional.full{ align-items:flex-start; }
+.conditional textarea{ width:100%; border:1px solid #BFE6D8; border-radius:8px; padding:10px 12px; font-family:inherit; font-size:12.5px; font-style:normal; color:var(--navy-dark); background:var(--white); resize:none; min-height:54px; }
+
+.checkbox-row{ display:flex; align-items:flex-start; gap:12px; }
+.checkbox-row .cb{ width:24px; height:24px; border-radius:6px; background:var(--navy); color:var(--white); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px;}
+.checkbox-row p{ margin:0; font-size:13.5px; line-height:1.7; color:var(--navy-dark); }
+
+.terms-box{ background:var(--gray-bg); border:1px solid var(--gray-line); border-radius:12px; padding:20px; font-size:12.5px; line-height:2; color:var(--gray-text); max-height:160px; overflow:hidden; }
+
+.sig-pad{ border:1.5px dashed var(--gray-line); border-radius:10px; height:96px; background:var(--white); display:flex; align-items:center; justify-content:center; color:var(--navy); }
+
+.actions{ display:flex; justify-content:space-between; align-items:center; padding-top:6px; }
+.btn{ border:none; border-radius:11px; padding:14px 30px; font-size:14px; font-weight:800; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:8px;}
+.btn-primary{ background:var(--teal); color:var(--navy-dark); }
+.btn-secondary{ background:var(--white); color:var(--navy); border:1.5px solid var(--navy); }
+.btn[disabled]{ opacity:.5; cursor:not-allowed; }
+
+.badge-note{ display:flex; align-items:center; gap:8px; color:var(--gray-text); font-size:12px; margin-top:-6px; }
+.badge-note .ic{ color:var(--teal); flex-shrink:0; }
+
+/* modal overlay */
+.overlay{ position:fixed; inset:0; background:rgba(11,22,32,0.55); display:none; align-items:center; justify-content:center; z-index:50; }
+.overlay.open{ display:flex; }
+.modal{ background:var(--white); border-radius:18px; width:440px; max-width:90vw; padding:36px 32px; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,0.25); }
+.modal .icwrap{ width:64px; height:64px; border-radius:50%; background:var(--teal-light); color:var(--teal); display:flex; align-items:center; justify-content:center; margin:0 auto 18px; }
+.modal h3{ font-size:16px; margin:0 0 10px; color:var(--navy-dark); }
+.modal p{ font-size:14.5px; line-height:1.8; color:var(--navy-dark); margin:0 0 20px; }
+.modal .email-line{ display:inline-flex; align-items:center; gap:8px; background:var(--teal-light); color:var(--navy); font-weight:700; padding:10px 18px; border-radius:10px; margin-bottom:22px; font-size:13.5px; direction:ltr; }
+.modal .btn{ width:100%; justify-content:center; background:var(--navy); color:var(--white); }
+
+/* landing: entity type cards */
+.type-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.type-card{ background:var(--white); border-radius:16px; padding:32px 22px; text-align:center; box-shadow:0 1px 3px rgba(16,40,60,0.06); border:1.5px solid transparent; display:flex; flex-direction:column; align-items:center; gap:14px; cursor:pointer; transition:.15s; }
+.type-card:hover{ border-color:var(--teal); transform:translateY(-2px); }
+.type-card .icwrap{ width:58px; height:58px; border-radius:14px; background:var(--teal-light); color:var(--navy); display:flex; align-items:center; justify-content:center; }
+.type-card h3{ margin:0; font-size:15.5px; color:var(--navy-dark); }
+.type-card p{ margin:0; font-size:12.5px; color:var(--gray-text); line-height:1.7; }
+
+/* gov services: 4 boxes */
+.service-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+.service-card{ background:var(--white); border-radius:16px; padding:26px 24px; box-shadow:0 1px 3px rgba(16,40,60,0.06); border:1.5px solid var(--gray-line); display:flex; flex-direction:column; gap:12px; cursor:pointer; transition:.15s; }
+.service-card:hover{ border-color:var(--teal); transform:translateY(-2px); box-shadow:0 8px 20px rgba(16,40,60,0.10); }
+.service-card .icwrap{ width:48px; height:48px; border-radius:12px; background:var(--navy); color:var(--white); display:flex; align-items:center; justify-content:center; }
+.service-card h3{ margin:0; font-size:15px; color:var(--navy-dark); }
+.service-card p{ margin:0; font-size:12.5px; color:var(--gray-text); line-height:1.7; }
+.service-card .go{ margin-top:auto; display:flex; align-items:center; gap:6px; color:var(--navy); font-size:12.5px; font-weight:700; }
+
+/* statistical variables checklist */
+.var-group{ border:1px solid var(--gray-line); border-radius:12px; padding:16px 18px; }
+.var-group + .var-group{ margin-top:14px; }
+.var-group .vg-title{ font-size:13px; font-weight:800; color:var(--navy); margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+.var-list{ display:grid; grid-template-columns:1fr 1fr; gap:10px 20px; }
+
+/* placeholder / empty box */
+.empty-box{ border:1.5px dashed var(--gray-line); border-radius:14px; padding:60px 24px; display:flex; flex-direction:column; align-items:center; gap:14px; color:var(--gray-text); text-align:center; }
+.empty-box .icwrap{ width:56px; height:56px; border-radius:50%; background:var(--gray-bg); color:var(--navy); display:flex; align-items:center; justify-content:center; }
+.empty-box h3{ margin:0; color:var(--navy-dark); font-size:15px; }
+.empty-box p{ margin:0; font-size:13px; max-width:380px; line-height:1.8; }
+
+/* table for authorization data */
+.tbl-wrap{ overflow-x:auto; border:1px solid var(--gray-line); border-radius:12px; }
+table.datatbl{ width:100%; border-collapse:collapse; font-size:12.5px; min-width:640px; }
+table.datatbl th{ background:var(--teal-light); color:var(--navy); font-weight:800; padding:12px 14px; text-align:right; border-bottom:1px solid var(--gray-line); white-space:nowrap; }
+table.datatbl td{ padding:8px 10px; border-bottom:1px solid var(--gray-line); }
+table.datatbl tr:last-child td{ border-bottom:none; }
+table.datatbl input{ width:100%; border:1px solid var(--gray-line); border-radius:7px; padding:8px 10px; font-family:inherit; font-size:12.5px; }
+.add-row-btn{ margin-top:12px; background:none; border:1.5px dashed var(--navy); color:var(--navy); border-radius:9px; padding:9px 16px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:6px; }
+
+.upload-box{ border:1.5px dashed var(--gray-line); border-radius:12px; padding:30px; display:flex; flex-direction:column; align-items:center; gap:10px; color:var(--gray-text); text-align:center; }
+.upload-box .icwrap{ width:44px; height:44px; border-radius:50%; background:var(--teal-light); color:var(--navy); display:flex; align-items:center; justify-content:center; }
+.upload-box .btn-secondary{ padding:9px 20px; font-size:12.5px; }
+
+.section-tag{ display:inline-flex; align-items:center; gap:8px; background:var(--teal-light); color:var(--navy); font-size:11.5px; font-weight:800; padding:5px 12px; border-radius:20px; margin-bottom:10px; }
+
+.note-box{ background:var(--amber-light); border:1px solid #EFD8A0; color:#7A5A0B; border-radius:10px; padding:14px 16px; font-size:12.5px; line-height:1.8; display:flex; gap:10px; align-items:flex-start; }
+.note-box svg{ flex-shrink:0; margin-top:2px; }
+</style>
+</head>
+<body>
+
+  <div class="gov-trustbar">
+    <div class="gov-trustbar-inner">
+      <span class="trust-item"><span class="trust-badge"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span> موقع حكومي رسمي تابع لحكومة المملكة العربية السعودية</span>
+      <span class="trust-verify">كيف تتحقق؟ <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle;"><polyline points="6 9 12 15 18 9"/></svg></span>
+    </div>
+  </div>
+  <div class="topbar">
+    <div class="topbar-icons">
+      <span class="icon-btn">EN</span>
+      <span class="icon-btn" title="تواصل معنا"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <span class="icon-btn" title="بحث"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+    </div>
+    <nav class="main-nav">
+    <a href="#">عن الهيئة</a>
+    <a href="#">الخدمات و المنصات الرقمية</a>
+    <a href="#">ممارس</a>
+    <a href="#">متدرب</a>
+    <a href="#">منشأة</a>
+    <a href="#">جمعية</a>
+    <a href="#">المركز الاعلامي</a>
+    </nav>
+    <div class="brand">
+      <div class="mark"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
+      <div class="titles">
+        <div class="t1">الهيئة السعودية للتخصصات الصحية</div>
+        <div class="t2">Saudi Commission for Health Specialties</div>
+      </div>
+    </div>
+  </div>
+  <div class="breadcrumb-bar">
+    <div class="breadcrumb-bar-inner">
+      <nav class="breadcrumb">
+      <a href="../index.html">الرئيسية</a>
+      <span class="sep">&lsaquo;</span>
+      <a href="../closed-data.html">بيانات مغلقة</a>
+      <span class="sep">&lsaquo;</span>
+      <a href="../gov-services.html">جهة حكومية</a>
+      <span class="sep">&lsaquo;</span>
+      <span class="current">تفويض مشاركة البيانات</span>
+      </nav>
+      <button class="back-btn" onclick="history.back()"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> رجوع</button>
+    </div>
+  </div>
+<div class="stepper"><div class="row"><div class="step active"><div class="line"></div><div class="dot">1</div><div class="label">معلومات مقدم الطلب</div></div><div class="step "><div class="line"></div><div class="dot">2</div><div class="label">الجهة المستفيدة</div></div><div class="step "><div class="line"></div><div class="dot">3</div><div class="label">تفاصيل بيانات التفويض</div></div><div class="step "><div class="line"></div><div class="dot">4</div><div class="label">الإقرار</div></div></div></div>
+  <div class="page-title-bar"><h1>معلومات مقدم الطلب</h1><p>يرجى تعبئة بيانات الجهة المصدرة للتفويض ومقدم الطلب بدقة</p></div>
+  <div class="container">
+    <div class="card">
+      <h2>بيانات الجهة الموردة للتفويض</h2>
+      <div class="grid2">
+        
+  <div class="field">
+    <label><span class="req">*</span>اسم الجهة الموردة</label>
+    <div class="input-wrap">
+      <span class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span>
+      <input type="text" placeholder="أدخل اسم الجهة" />
+    </div>
+  </div>
+        
+  <div class="field">
+    <label><span class="req">*</span>السجل التجاري</label>
+    <div class="input-wrap">
+      <span class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg></span>
+      <input type="text" placeholder="رقم السجل التجاري" />
+    </div>
+  </div>
+        
+  <div class="field">
+    <label><span class="req">*</span>العنوان الوطني</label>
+    <div class="input-wrap">
+      <span class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+      <input type="text" placeholder="1234-5678" />
+    </div>
+  </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>بيانات مقدم الطلب</h2>
+      <div class="grid2">
+        
+  <div class="field">
+    <label><span class="req">*</span>اسم مقدم الطلب</label>
+    <div class="input-wrap">
+      <span class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+      <input type="text" placeholder="الاسم الكامل" />
+    </div>
+  </div>
+        
+  <div class="field">
+    <label><span class="req">*</span>المسمى الوظيفي</label>
+    <div class="input-wrap">
+      <span class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+      <input type="text" placeholder="المسمى الوظيفي" />
+    </div>
+  </div>
+        
+  <div class="field">
+    <label><span class="req">*</span>اسم الإدارة</label>
+    <div class="input-wrap">
+      <span class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+      <input type="text" placeholder="اسم الإدارة" />
+    </div>
+  </div>
+        
+  <div class="field">
+    <label><span class="req">*</span>رقم الهوية الوطنية</label>
+    <div class="input-wrap">
+      <span class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+      <input type="text" placeholder="1XXXXXXXXX" />
+    </div>
+  </div>
+        
+  <div class="field">
+    <label><span class="req">*</span>البريد الإلكتروني</label>
+    <div class="input-wrap">
+      <span class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></span>
+      <input type="email" placeholder="name@entity.gov.sa" />
+    </div>
+  </div>
+        
+  <div class="field">
+    <label><span class="req">*</span>رقم التواصل</label>
+    <div class="input-wrap">
+      <span class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <input type="tel" placeholder="05XXXXXXXX" />
+    </div>
+  </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-secondary" href="../gov-services.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> رجوع</a>
+      <a class="btn btn-primary" href="2-beneficiary.html">التالي <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></a>
+    </div>
+  </div>
+</body>
+</html>
