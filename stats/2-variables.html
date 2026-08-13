@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>مؤشرات الأداء المتاحة</title>
+<title>تفاصيل البيانات المفتوحة المطلوبة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -238,58 +238,187 @@ table.datatbl input{ width:100%; border:1px solid var(--gray-line); border-radiu
   <div class="breadcrumb-bar">
     <div class="breadcrumb-bar-inner">
       <nav class="breadcrumb">
-      <a href="../index.html">الرئيسية</a>
+      <a href="../landing.html">الرئيسية</a>
       <span class="sep">&lsaquo;</span>
       <a href="../open-data.html">بيانات مفتوحة</a>
       <span class="sep">&lsaquo;</span>
-      <span class="current">بيانات إحصائية</span>
+      <span class="current">طلب بيانات مفتوحة</span>
       </nav>
       <button class="back-btn" onclick="history.back()"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> رجوع</button>
     </div>
   </div>
-<div class="stepper"><div class="row"><div class="step done"><div class="line"></div><div class="dot"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="label">معلومات مقدم الطلب</div></div><div class="step active"><div class="line"></div><div class="dot">2</div><div class="label">مؤشرات الأداء المتاحة</div></div><div class="step "><div class="line"></div><div class="dot">3</div><div class="label">الإقرار</div></div></div></div>
-  <div class="page-title-bar"><h1>مؤشرات الأداء المتاحة</h1><p>اختر مؤشرات الأداء المتاحة لدى الهيئة والتي يرغب مقدم الطلب بالحصول عليها</p></div>
+<div class="stepper"><div class="row"><div class="step done"><div class="line"></div><div class="dot"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="label">معلومات مقدم الطلب</div></div><div class="step active"><div class="line"></div><div class="dot">2</div><div class="label">تفاصيل البيانات المطلوبة</div></div><div class="step "><div class="line"></div><div class="dot">3</div><div class="label">الإقرار</div></div></div></div>
+  <div class="page-title-bar"><h1>تفاصيل البيانات المطلوبة</h1><p>يرجى تحديد نطاق البيانات المطلوبة وخصائصها الزمنية وصيغة الملف المطلوبة</p></div>
   <div class="container">
     <div class="card">
-      <h2>مؤشرات الأداء المتاحة لدى الهيئة</h2>
-      
-      <div class="var-group">
-        <div class="vg-title"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> بيانات الممارسين الصحيين</div>
-        <div class="var-list"><div><div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>عدد الممارسين الصحيين المسجلين</div></div><div><div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>التوزيع حسب التخصص الصحي</div></div><div><div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>التوزيع حسب الحالة المهنية (نشط / غير نشط)</div></div><div><div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>التوزيع حسب سنوات الخبرة</div></div></div>
+      <h2>نطاق البيانات المطلوبة</h2>
+      <div class="field" style="margin-bottom:20px;">
+        <label><span class="req">*</span>الغرض من المشاركة</label>
+        <div class="input-wrap no-icon"><textarea placeholder="صف الغرض من مشاركة البيانات..."></textarea></div>
       </div>
-      <div class="var-group">
-        <div class="vg-title"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 8 6v4l-4 4v4h16v-4l-4-4V6z"/><line x1="4" y1="22" x2="20" y2="22"/></svg> بيانات الاعتماد والتراخيص</div>
-        <div class="var-list"><div><div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>عدد التراخيص المهنية الصادرة</div></div><div><div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>تصنيف المنشآت الصحية المعتمدة</div></div><div><div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>نتائج تقييمات الاعتماد المؤسسي</div></div><div><div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>عدد طلبات التسجيل المهني</div></div></div>
+      <div class="field" style="margin-bottom:20px;">
+        <label><span class="req">*</span>المجال (Domain)</label>
+        <div class="input-wrap no-icon">
+          <select>
+            <option value="">اختر المجال</option>
+            <option>معلومات الممارس الصحي</option>
+            <option>التعليم والمؤهلات</option>
+            <option>التقييم والاختبارات</option>
+            <option>التدريب والإقامة</option>
+            <option>التطوير المهني</option>
+            <option>الاعتماد</option>
+            <option>القوى العاملة والإحصائيات</option>
+          </select>
+        </div>
       </div>
-      <div class="var-group">
-        <div class="vg-title"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> بيانات الاختبارات والتقييم</div>
-        <div class="var-list"><div><div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>عدد المتقدمين لاختبارات التراخيص</div></div><div><div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>معدلات النجاح في الاختبارات</div></div><div><div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>عدد البرامج والدورات التدريبية المعتمدة</div></div><div><div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>عدد الساعات التدريبية المعتمدة</div></div></div>
-      </div>
-      <div class="var-group">
-        <div class="vg-title"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> بيانات إحصائية عامة</div>
-        <div class="var-list"><div><div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>التوزيع الجغرافي للممارسين الصحيين</div></div><div><div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>التوزيع حسب الجنس والفئة العمرية</div></div><div><div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>التوزيع حسب القطاع (حكومي / خاص)</div></div><div><div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>المؤشرات الزمنية السنوية والربعية</div></div></div>
+      <div class="field">
+        <label><span class="req">*</span>نوع التجميع الإحصائي (Aggregation)</label>
+        <div class="check-row">
+          <div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>العدد (Count)</div>
+          <div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>المتوسط (Average)</div>
+          <div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>المجموع (Sum)</div>
+          <div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>النسبة المئوية (Percentage)</div>
+          <div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>الحد الأدنى (Min)</div>
+          <div class="check-opt" onclick="scfhsToggleMulti(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>الحد الأعلى (Max)</div>
+        </div>
       </div>
     </div>
 
     <div class="card">
-      <h2>تفاصيل إضافية عن البيانات المطلوبة</h2>
-      <p class="hint" style="margin:-8px 0 16px;">في حال وجود بيانات محددة غير مدرجة أعلاه، يرجى تعبئة الحقول التالية</p>
+      <h2>الممارس الصحي (Practitioner)</h2>
+      <p class="hint" style="margin:-8px 0 16px;">تُستخدم هذه الحقول لتحديد خصائص الممارسين الصحيين ضمن المجال المختار</p>
       <div class="grid2">
         <div class="field">
-          <label>مؤشر إضافي 1</label>
-          <div class="input-wrap no-icon"><input type="text" /></div>
+          <label>المجال الطبي</label>
+          <div class="input-wrap no-icon"><select><option value="">اختر</option></select></div>
         </div>
         <div class="field">
-          <label>مؤشر إضافي 2</label>
-          <div class="input-wrap no-icon"><input type="text" /></div>
+          <label>التخصص العام</label>
+          <div class="input-wrap no-icon"><select><option value="">اختر</option></select></div>
         </div>
         <div class="field">
-          <label>مؤشر إضافي 3</label>
-          <div class="input-wrap no-icon"><input type="text" /></div>
+          <label>التخصص الدقيق</label>
+          <div class="input-wrap no-icon"><select><option value="">اختر</option></select></div>
         </div>
         <div class="field">
-          <label>مؤشر إضافي 4</label>
-          <div class="input-wrap no-icon"><input type="text" /></div>
+          <label>المرتبة المهنية</label>
+          <div class="input-wrap no-icon"><select><option value="">اختر</option></select></div>
+        </div>
+        <div class="field">
+          <label>الجنس</label>
+          <div class="input-wrap no-icon"><select><option value="">اختر</option></select></div>
+        </div>
+        <div class="field">
+          <label>الجنسية</label>
+          <div class="input-wrap no-icon"><select><option value="">اختر</option></select></div>
+        </div>
+        <div class="field">
+          <label>المنطقة</label>
+          <div class="input-wrap no-icon"><select><option value="">اختر</option></select></div>
+        </div>
+        <div class="field">
+          <label>المدينة</label>
+          <div class="input-wrap no-icon"><select><option value="">اختر</option></select></div>
+        </div>
+        <div class="field">
+          <label>حالة التسجيل</label>
+          <div class="input-wrap no-icon"><select><option value="">اختر</option></select></div>
+        </div>
+        <div class="field">
+          <label>نوع المؤهل</label>
+          <div class="input-wrap no-icon"><select><option value="">اختر</option></select></div>
+        </div>
+        <div class="field">
+          <label>المؤهل</label>
+          <div class="input-wrap no-icon"><select><option value="">اختر</option></select></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>الوقت والتكرار</h2>
+      <div class="field" style="margin-bottom:4px;">
+        <label><span class="req">*</span>الفترة الزمنية</label>
+        <div class="input-wrap no-icon">
+          <select onchange="scfhsTimeChange(this)">
+            <option value="">اختر</option>
+            <option value="latest">آخر لقطة بيانات متاحة (Latest Snapshot)</option>
+            <option value="year">سنة محددة</option>
+            <option value="range">نطاق زمني (من - إلى)</option>
+            <option value="multi-year">عدة سنوات محددة</option>
+            <option value="matching-cycle">دورة القبول والمطابقة (Matching Cycle)</option>
+            <option value="academic-year">السنة الأكاديمية (Academic Year)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="conditional full" id="time-year-conditional" style="display:none;">
+        <span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+        <div style="flex:1;">
+          <div style="font-weight:700; margin-bottom:8px;">السنة المطلوبة</div>
+          <div class="input-wrap no-icon" style="max-width:220px;"><input type="number" placeholder="مثال: 2025" /></div>
+        </div>
+      </div>
+
+      <div class="conditional full" id="time-range-conditional" style="display:none;">
+        <span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+        <div style="flex:1; display:flex; gap:16px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:160px;">
+            <div style="font-weight:700; margin-bottom:8px;">من سنة</div>
+            <div class="input-wrap no-icon"><input type="number" placeholder="مثال: 2020" /></div>
+          </div>
+          <div style="flex:1; min-width:160px;">
+            <div style="font-weight:700; margin-bottom:8px;">إلى سنة</div>
+            <div class="input-wrap no-icon"><input type="number" placeholder="مثال: 2025" /></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="conditional full" id="time-multiyear-conditional" style="display:none;">
+        <span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+        <div style="flex:1;">
+          <div style="font-weight:700; margin-bottom:8px;">حدد السنوات المطلوبة</div>
+          <div class="input-wrap no-icon"><input type="text" placeholder="مثال: 2021، 2023، 2024" /></div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:18px;">
+        <label><span class="req">*</span>عدد مرات المشاركة</label>
+        <div class="check-row">
+          <div class="check-opt sel" onclick="scfhsSelectFreq(this,false)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>مرة واحدة</div>
+          <div class="check-opt" onclick="scfhsSelectFreq(this,true)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>مشاركة دورية</div>
+        </div>
+      </div>
+      <div class="conditional full" id="freq-conditional" style="display:none;">
+        <span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+        <div style="flex:1;">
+          <div style="font-weight:700; margin-bottom:8px;">دورية المشاركة</div>
+          <div class="check-row">
+            <div class="check-opt" onclick="scfhsToggle(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>شهري</div>
+            <div class="check-opt" onclick="scfhsToggle(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>ربع سنوي</div>
+            <div class="check-opt" onclick="scfhsToggle(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>نصف سنوي</div>
+            <div class="check-opt" onclick="scfhsToggle(this)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>سنوي</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>صيغة ملف البيانات</h2>
+      <div class="field">
+        <label><span class="req">*</span>صيغة ملف البيانات</label>
+        <div class="check-row">
+          <div class="check-opt sel" onclick="scfhsSelectFileFormat(this,false)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>CSV</div>
+          <div class="check-opt" onclick="scfhsSelectFileFormat(this,false)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>PDF</div>
+          <div class="check-opt" onclick="scfhsSelectFileFormat(this,false)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>Excel</div>
+          <div class="check-opt" onclick="scfhsSelectFileFormat(this,true)"><span class="cc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>أخرى</div>
+        </div>
+      </div>
+      <div class="conditional full" id="fileformat-other-conditional" style="display:none;">
+        <span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+        <div style="flex:1;">
+          <div style="font-weight:700; margin-bottom:8px;">حدد الصيغة المطلوبة</div>
+          <div class="input-wrap no-icon"><input type="text" placeholder="اكتب صيغة الملف المطلوبة" /></div>
         </div>
       </div>
     </div>
@@ -301,6 +430,32 @@ table.datatbl input{ width:100%; border:1px solid var(--gray-line); border-radiu
   </div>
   <script>
     function scfhsToggleMulti(el){ el.classList.toggle('sel'); }
+    function scfhsToggle(el){
+      var row = el.parentElement;
+      var opts = row.querySelectorAll('.check-opt');
+      opts.forEach(function(o){ o.classList.remove('sel'); });
+      el.classList.add('sel');
+    }
+    function scfhsSelectFreq(el, show){
+      scfhsToggle(el);
+      var target = document.getElementById('freq-conditional');
+      if (target) target.style.display = show ? 'flex' : 'none';
+    }
+    function scfhsSelectFileFormat(el, showOther){
+      scfhsToggle(el);
+      var target = document.getElementById('fileformat-other-conditional');
+      if (target) target.style.display = showOther ? 'flex' : 'none';
+    }
+    function scfhsTimeChange(sel){
+      var val = sel.value;
+      var yearBox = document.getElementById('time-year-conditional');
+      var rangeBox = document.getElementById('time-range-conditional');
+      var multiBox = document.getElementById('time-multiyear-conditional');
+      if (yearBox) yearBox.style.display = (val === 'year') ? 'flex' : 'none';
+      if (rangeBox) rangeBox.style.display = (val === 'range') ? 'flex' : 'none';
+      if (multiBox) multiBox.style.display = (val === 'multi-year') ? 'flex' : 'none';
+    }
   </script>
+
 </body>
 </html>
